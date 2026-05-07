@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Roberto Ferrer · Psicólogo en Vila-real (Castellón). Atención psicológica para adultos y adolescentes. Sesiones presenciales y online en un espacio sereno y confidencial.">
+<title>Roberto Ferrer · Psicólogo en Vila-real</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Manrope:wght@300..600&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   TOKENS
+   ============================================ */
+:root {
+  --cream: #f5eee0;
+  --cream-light: #faf5ea;
+  --paper: #fdfaf3;
+  --beige: #e8dcc4;
+  --beige-soft: #ede2cc;
+  --sage: #7c8b6e;
+  --sage-dark: #5d6b50;
+  --sage-soft: #a8b099;
+  --ink: #2c2620;
+  --ink-soft: #4a4036;
+  --muted: #7a6f60;
+  --line: #d9ccb3;
+  --line-soft: #e6dac0;
+
+  --font-serif: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+
+  --container: 1240px;
+  --container-narrow: 920px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.7;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+/* Subtle paper grain on the background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.15 0 0 0 0 0.13 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+}
+
+main, header, footer { position: relative; z-index: 2; }
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 350;
+  letter-spacing: -0.018em;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variation-settings: "opsz" 144;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.eyebrow .num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  color: var(--sage);
+  text-transform: none;
+}
+
+.eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--sage);
+  opacity: 0.5;
+}
+
+/* ============================================
+   CONTAINER
+   ============================================ */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 1.75rem;
+}
+
+.container-narrow {
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  padding: 0 1.75rem;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.5rem 0;
+  transition: all 0.45s var(--ease);
+}
+
+.header.scrolled {
+  background: rgba(245, 238, 224, 0.78);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid rgba(217, 204, 179, 0.4);
+  padding: 0.95rem 0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logo .name {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.logo .role {
+  font-size: 0.66rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.nav {
+  display: flex;
+  gap: 2.75rem;
+  align-items: center;
+}
+
+.nav a {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  position: relative;
+  transition: color 0.3s ease;
+  font-weight: 400;
+  padding: 0.25rem 0;
+}
+
+.nav a:hover { color: var(--sage-dark); }
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--sage);
+  transition: width 0.4s var(--ease);
+}
+
+.nav a:hover::after { width: 100%; }
+
+/* Hamburger */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  width: 32px;
+  height: 22px;
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+}
+
+.menu-toggle span {
+  display: block;
+  position: absolute;
+  height: 1px;
+  width: 100%;
+  background: var(--ink);
+  left: 0;
+  transition: all 0.4s var(--ease);
+}
+
+.menu-toggle span:nth-child(1) { top: 4px; }
+.menu-toggle span:nth-child(2) { top: 11px; width: 75%; }
+.menu-toggle span:nth-child(3) { top: 18px; }
+
+.menu-toggle.active span:nth-child(1) { top: 11px; transform: rotate(45deg); }
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+.menu-toggle.active span:nth-child(3) { top: 11px; transform: rotate(-45deg); width: 100%; }
+
+/* Mobile menu */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: var(--cream);
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.mobile-menu.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-menu a {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  padding: 0.85rem 0;
+  color: var(--ink);
+  font-weight: 350;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.mobile-menu.active a {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobile-menu.active a:nth-child(1) { transition-delay: 0.1s; }
+.mobile-menu.active a:nth-child(2) { transition-delay: 0.16s; }
+.mobile-menu.active a:nth-child(3) { transition-delay: 0.22s; }
+.mobile-menu.active a:nth-child(4) { transition-delay: 0.28s; }
+.mobile-menu.active a:nth-child(5) { transition-delay: 0.34s; }
+
+.mobile-menu .footer-mark {
+  position: absolute;
+  bottom: 3rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--sage-dark);
+  font-size: 0.95rem;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease) 0.4s;
+}
+
+.mobile-menu.active .footer-mark { opacity: 1; }
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  padding: 11rem 0 7rem;
+  position: relative;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 5.5rem;
+  align-items: center;
+}
+
+.hero-content .eyebrow {
+  margin-bottom: 1.75rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 5.4vw, 4.65rem);
+  font-weight: 300;
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 350;
+  color: var(--sage-dark);
+}
+
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  color: var(--sage-dark);
+  font-weight: 350;
+  margin-bottom: 2.25rem;
+  letter-spacing: 0.005em;
+}
+
+.hero-subtitle .dot {
+  display: inline-block;
+  margin: 0 0.5em;
+  color: var(--sage-soft);
+  font-style: normal;
+}
+
+.hero-text {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  max-width: 540px;
+  margin-bottom: 3.5rem;
+  line-height: 1.78;
+}
+
+.hero-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+  max-width: 520px;
+}
+
+.hero-highlight {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.hero-highlight::before {
+  content: '';
+  display: inline-block;
+  width: 26px;
+  height: 1px;
+  background: var(--sage);
+  flex-shrink: 0;
+  transform: translateY(-5px);
+}
+
+.hero-image {
+  position: relative;
+  aspect-ratio: 4/5.2;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--beige);
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.06) saturate(0.92) contrast(0.96);
+  transition: transform 8s ease-out;
+}
+
+.hero-image:hover img { transform: scale(1.04); }
+
+.hero-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(44, 38, 32, 0.08) 100%);
+  pointer-events: none;
+}
+
+.hero-image-caption {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--paper);
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.15);
+}
+
+/* ============================================
+   SECTION BASE
+   ============================================ */
+.section {
+  padding: 7rem 0;
+  position: relative;
+}
+
+.section-divider {
+  height: 1px;
+  background: var(--line-soft);
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 300;
+  margin-top: 1.4rem;
+  margin-bottom: 2.5rem;
+  max-width: 22ch;
+  letter-spacing: -0.022em;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--sage-dark);
+  font-weight: 350;
+}
+
+/* ============================================
+   COMO TRABAJO
+   ============================================ */
+.como-trabajo {
+  background: var(--cream-light);
+}
+
+.como-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.como-image-wrap {
+  position: sticky;
+  top: 7rem;
+  aspect-ratio: 4/5.4;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--beige);
+}
+
+.como-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.08) saturate(0.9) contrast(0.95);
+}
+
+.como-content { padding-top: 0.5rem; }
+
+.como-lead {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+  line-height: 1.45;
+  color: var(--ink);
+  margin-bottom: 2.25rem;
+  font-weight: 350;
+  letter-spacing: -0.005em;
+  border-left: 1px solid var(--sage);
+  padding-left: 1.75rem;
+}
+
+.como-text {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  line-height: 1.8;
+  max-width: 560px;
+}
+
+.como-text + .como-text { margin-top: 1.4rem; }
+
+.como-marks {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 2.5rem;
+  max-width: 560px;
+}
+
+.como-mark .label {
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.como-mark .value {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+/* ============================================
+   MOTIVOS
+   ============================================ */
+.motivos-header {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 5rem;
+  margin-bottom: 5rem;
+  align-items: end;
+}
+
+.motivos-intro {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  line-height: 1.78;
+  max-width: 560px;
+}
+
+.motivos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.motivo {
+  padding: 2.5rem 2rem 2.75rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  transition: background 0.4s ease;
+}
+
+.motivo:hover { background: var(--cream-light); }
+
+.motivo .num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--sage);
+  margin-bottom: 1.5rem;
+  display: block;
+  letter-spacing: 0.01em;
+}
+
+.motivo h3 {
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.motivo h3 em {
+  font-style: italic;
+  color: var(--sage-dark);
+}
+
+.motivo p {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.motivos-note {
+  margin-top: 4rem;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--sage-dark);
+  font-weight: 350;
+}
+
+/* ============================================
+   TRAYECTORIA
+   ============================================ */
+.trayectoria {
+  background: var(--paper);
+}
+
+.trayectoria-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.trayectoria-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.trayectoria-block .block-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.trayectoria-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.trayectoria-list li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 1.5rem;
+  align-items: baseline;
+}
+
+.trayectoria-list .year {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--sage);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.trayectoria-list .desc {
+  font-size: 1rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.trayectoria-list .desc strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.trayectoria-quote {
+  margin-top: 2rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--ink);
+  font-weight: 350;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--sage);
+  max-width: 480px;
+}
+
+/* ============================================
+   CONTACTO
+   ============================================ */
+.contacto {
+  background: var(--cream-light);
+}
+
+.contacto-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contacto-lead {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.45;
+  color: var(--ink);
+  font-weight: 350;
+  margin-bottom: 2.5rem;
+  letter-spacing: -0.005em;
+}
+
+.contacto-text {
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+  line-height: 1.78;
+  max-width: 480px;
+}
+
+.contacto-card {
+  background: var(--paper);
+  padding: 3rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+}
+
+.contacto-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.contacto-row:last-of-type { border-bottom: none; }
+.contacto-row:first-of-type { padding-top: 0; }
+
+.contacto-row .label {
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+  font-weight: 500;
+}
+
+.contacto-row .value {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+a.contacto-row .value:hover { color: var(--sage-dark); }
+
+.contacto-row .small {
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  margin-top: 0.15rem;
+}
+
+.contacto-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 2.25rem;
+  padding: 1.05rem 1.85rem;
+  background: var(--ink);
+  color: var(--cream-light);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border-radius: 2px;
+  transition: all 0.4s var(--ease);
+}
+
+.contacto-cta:hover {
+  background: var(--sage-dark);
+  transform: translateY(-1px);
+}
+
+.contacto-cta .arrow {
+  display: inline-block;
+  transition: transform 0.4s var(--ease);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.contacto-cta:hover .arrow { transform: translateX(4px); }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  padding: 4rem 0 3rem;
+  background: var(--cream);
+  border-top: 1px solid var(--line-soft);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.footer .logo .name { font-size: 1.25rem; }
+
+.footer-meta {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+  font-family: var(--font-serif);
+}
+
+.footer-credits {
+  width: 100%;
+  border-top: 1px solid var(--line-soft);
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ============================================
+   ANIMATIONS — fade in on scroll
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal.delay-1 { transition-delay: 0.08s; }
+.reveal.delay-2 { transition-delay: 0.16s; }
+.reveal.delay-3 { transition-delay: 0.24s; }
+.reveal.delay-4 { transition-delay: 0.32s; }
+.reveal.delay-5 { transition-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 980px) {
+  .nav { display: none; }
+  .menu-toggle { display: block; }
+
+  .hero { padding: 9rem 0 5rem; }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+  .hero-image { aspect-ratio: 5/6; max-width: 480px; margin: 0 auto; width: 100%; }
+
+  .section { padding: 5rem 0; }
+
+  .como-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .como-image-wrap {
+    position: relative;
+    top: 0;
+    aspect-ratio: 5/4;
+    max-width: 100%;
+  }
+
+  .motivos-header {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 3.5rem;
+  }
+  .motivos-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .trayectoria-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .contacto-inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+
+  .container, .container-narrow { padding: 0 1.25rem; }
+
+  .header { padding: 1.1rem 0; }
+  .header.scrolled { padding: 0.8rem 0; }
+  .logo .name { font-size: 1.25rem; }
+  .logo .role { font-size: 0.6rem; letter-spacing: 0.24em; }
+
+  .hero { padding: 7.5rem 0 4rem; }
+  .hero h1 { font-size: 2.4rem; line-height: 1.08; }
+  .hero-text { font-size: 1rem; margin-bottom: 2.5rem; }
+  .hero-subtitle { font-size: 1.1rem; }
+
+  .section { padding: 4rem 0; }
+  .section-title { font-size: 2rem; margin-bottom: 1.75rem; }
+
+  .como-lead { font-size: 1.2rem; padding-left: 1.25rem; }
+  .como-marks { grid-template-columns: 1fr; gap: 1.5rem; }
+
+  .motivos-grid { grid-template-columns: 1fr; }
+  .motivo { padding: 2rem 1.5rem 2.25rem; }
+
+  .trayectoria-list li {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .contacto-card { padding: 2rem 1.75rem; }
+  .contacto-row .value { font-size: 1.2rem; }
+
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-credits { flex-direction: column; }
+
+  .mobile-menu a { font-size: 1.7rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     HEADER
+     ============================================ -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#inicio" class="logo">
+      <span class="name">Roberto Ferrer</span>
+      <span class="role">Psicólogo</span>
+    </a>
+    <nav class="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#como-trabajo">Cómo trabajo</a>
+      <a href="#motivos">Motivos de consulta</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#inicio">Inicio</a>
+  <a href="#como-trabajo">Cómo trabajo</a>
+  <a href="#motivos">Motivos de consulta</a>
+  <a href="#trayectoria">Trayectoria</a>
+  <a href="#contacto">Contacto</a>
+  <div class="footer-mark">Vila-real · Castellón</div>
+</div>
+
+<main>
+
+<!-- ============================================
+     HERO / INICIO
+     ============================================ -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <span class="eyebrow reveal"><span class="num">i</span> Consulta de psicología</span>
+      <h1 class="reveal delay-1">Atención psicológica<br>en <em>Vila-real</em></h1>
+      <p class="hero-subtitle reveal delay-2">Escucha <span class="dot">·</span> comprensión <span class="dot">·</span> acompañamiento</p>
+      <p class="hero-text reveal delay-3">En determinados momentos podemos sentirnos desbordados, confundidos o atravesar un malestar que se hace difícil de llevar. Hablar de ello en un espacio de escucha ayuda a comprender mejor lo que ocurre y a encontrar nuevas formas de afrontarlo.</p>
+      <div class="hero-highlights reveal delay-4">
+        <div class="hero-highlight">Sesiones presenciales en Vila-real</div>
+        <div class="hero-highlight">Sesiones online cuando se precise</div>
+        <div class="hero-highlight">Adultos y adolescentes — espacio sereno y confidencial</div>
+      </div>
+    </div>
+    <div class="hero-image reveal delay-2">
+      <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=900&q=80" alt="Espacio sereno con luz natural">
+      <span class="hero-image-caption">Un espacio donde poder hablar con calma</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ============================================
+     CÓMO TRABAJO
+     ============================================ -->
+<section class="section como-trabajo" id="como-trabajo">
+  <div class="container como-grid">
+    <div class="como-image-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1490604001847-b712b0c2f967?auto=format&fit=crop&w=900&q=80" alt="Habitación serena con luz cálida">
+    </div>
+    <div class="como-content">
+      <span class="eyebrow reveal"><span class="num">ii</span> Cómo trabajo</span>
+      <h2 class="section-title reveal delay-1">Una presencia <em>serena</em> que acompaña</h2>
+      <p class="como-lead reveal delay-2">Ofrezco un espacio de escucha y una presencia serena que ayude a comprender mejor lo que ocurre y a regular esos estados emocionales que en determinados momentos pueden desbordarnos.</p>
+      <p class="como-text reveal delay-3">Cada persona vive su malestar de una forma singular. Por ello, el trabajo psicológico requiere una escucha atenta, una comprensión cuidadosa y un acompañamiento ajustado a la historia, la sensibilidad y las necesidades de cada persona.</p>
+      <p class="como-text reveal delay-3">No se trata de aplicar respuestas rápidas ni recetas, sino de construir, sesión a sesión, un tiempo propio en el que poder pensar, sentir y dar lugar a aquello que pide ser atendido.</p>
+      <div class="como-marks reveal delay-4">
+        <div class="como-mark">
+          <span class="label">Confidencialidad</span>
+          <span class="value">Un espacio reservado y respetuoso con cada historia.</span>
+        </div>
+        <div class="como-mark">
+          <span class="label">Ritmo propio</span>
+          <span class="value">El proceso se ajusta al tiempo de cada persona.</span>
+        </div>
+        <div class="como-mark">
+          <span class="label">Adultos y adolescentes</span>
+          <span class="value">Atención adaptada a cada momento vital.</span>
+        </div>
+        <div class="como-mark">
+          <span class="label">Presencial &amp; online</span>
+          <span class="value">Sesiones en Vila-real o por videoconsulta.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ============================================
+     MOTIVOS DE CONSULTA
+     ============================================ -->
+<section class="section" id="motivos">
+  <div class="container">
+    <div class="motivos-header">
+      <div>
+        <span class="eyebrow reveal"><span class="num">iii</span> Motivos de consulta</span>
+        <h2 class="section-title reveal delay-1">Razones para iniciar un <em>proceso</em></h2>
+      </div>
+      <p class="motivos-intro reveal delay-2">Las razones que te llevan a iniciar un proceso psicológico pueden ser diversas. A veces se expresan como ansiedad, desánimo o malestar emocional persistente; otras como dificultades en las relaciones, sensación de vacío o desorientación, estados emocionales intensos o momentos vitales que resultan especialmente difíciles de atravesar.</p>
+    </div>
+
+    <div class="motivos-grid reveal delay-2">
+      <div class="motivo">
+        <span class="num">01</span>
+        <h3>Ansiedad y <em>estrés</em></h3>
+        <p>Inquietud persistente, preocupación que no cesa, dificultad para descansar o para encontrar un lugar de calma.</p>
+      </div>
+      <div class="motivo">
+        <span class="num">02</span>
+        <h3>Desánimo y <em>tristeza</em></h3>
+        <p>Apatía, falta de sentido, cansancio emocional, sensación de no reconocerse en uno mismo.</p>
+      </div>
+      <div class="motivo">
+        <span class="num">03</span>
+        <h3>Dificultades en las <em>relaciones</em></h3>
+        <p>Conflictos familiares, de pareja o de entorno, patrones que se repiten, dificultades para vincularse.</p>
+      </div>
+      <div class="motivo">
+        <span class="num">04</span>
+        <h3>Duelo y <em>pérdida</em></h3>
+        <p>Acompañamiento ante la pérdida de un ser querido, una separación o el final de una etapa significativa.</p>
+      </div>
+      <div class="motivo">
+        <span class="num">05</span>
+        <h3>Crisis y <em>transiciones</em> vitales</h3>
+        <p>Cambios laborales, etapas de incertidumbre, momentos de revisión personal o de búsqueda de rumbo.</p>
+      </div>
+      <div class="motivo">
+        <span class="num">06</span>
+        <h3>Autoestima y <em>autoconocimiento</em></h3>
+        <p>Una mirada más amable hacia uno mismo, comprender lo propio y habitar la propia historia con menos juicio.</p>
+      </div>
+    </div>
+
+    <p class="motivos-note reveal delay-3">Si lo que sientes no aparece aquí, escribir o llamar es un primer paso suficiente.</p>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ============================================
+     TRAYECTORIA
+     ============================================ -->
+<section class="section trayectoria" id="trayectoria">
+  <div class="container trayectoria-grid">
+    <div>
+      <span class="eyebrow reveal"><span class="num">iv</span> Trayectoria</span>
+      <h2 class="section-title reveal delay-1">Formación y <em>experiencia</em></h2>
+      <p class="trayectoria-quote reveal delay-2">Mi trabajo se sostiene en una formación continuada y en el respeto profundo a la singularidad de cada historia que se confía a la consulta.</p>
+    </div>
+
+    <div class="trayectoria-content">
+      <div class="trayectoria-block reveal delay-2">
+        <span class="block-label">Formación</span>
+        <ul class="trayectoria-list">
+          <li>
+            <span class="year">Grado</span>
+            <span class="desc"><strong>Grado en Psicología</strong> — Universidad <em>(a completar)</em>.</span>
+          </li>
+          <li>
+            <span class="year">Máster</span>
+            <span class="desc"><strong>Máster en Psicología General Sanitaria</strong> — habilitación profesional.</span>
+          </li>
+          <li>
+            <span class="year">Continua</span>
+            <span class="desc">Formación continuada en clínica con adultos y adolescentes, supervisión y trabajo personal.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="trayectoria-block reveal delay-3">
+        <span class="block-label">Experiencia</span>
+        <ul class="trayectoria-list">
+          <li>
+            <span class="year">Consulta privada</span>
+            <span class="desc">Atención psicológica a adultos y adolescentes en Vila-real, presencial y online.</span>
+          </li>
+          <li>
+            <span class="year">Áreas</span>
+            <span class="desc">Ansiedad, estados depresivos, duelo, vínculos, transiciones vitales y procesos de autoconocimiento.</span>
+          </li>
+          <li>
+            <span class="year">Colegiación</span>
+            <span class="desc">Colegiado en el Colegio Oficial de Psicología <em>(número a completar)</em>.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ============================================
+     CONTACTO
+     ============================================ -->
+<section class="section contacto" id="contacto">
+  <div class="container contacto-inner">
+    <div>
+      <span class="eyebrow reveal"><span class="num">v</span> Contacto</span>
+      <h2 class="section-title reveal delay-1">Pedir cita o <em>preguntar</em></h2>
+      <p class="contacto-lead reveal delay-2">Dar el primer paso suele ser lo más difícil. Una llamada o un mensaje son suficientes para empezar.</p>
+      <p class="contacto-text reveal delay-3">Puedes contactar conmigo por teléfono o WhatsApp. Te responderé con discreción para concertar una primera sesión o aclarar cualquier duda. Si lo prefieres, también podemos coordinar una sesión online.</p>
+    </div>
+
+    <div class="contacto-card reveal delay-2">
+      <a href="tel:+34604316725" class="contacto-row">
+        <span class="label">Teléfono &amp; WhatsApp</span>
+        <span class="value">604 31 67 25</span>
+        <span class="small">Lunes a viernes</span>
+      </a>
+      <div class="contacto-row">
+        <span class="label">Consulta</span>
+        <span class="value">Vila-real</span>
+        <span class="small">Castellón · Comunidad Valenciana</span>
+      </div>
+      <div class="contacto-row">
+        <span class="label">Modalidad</span>
+        <span class="value">Presencial &amp; online</span>
+        <span class="small">Adultos y adolescentes</span>
+      </div>
+
+      <a href="https://wa.me/34604316725" class="contacto-cta" target="_blank" rel="noopener">
+        Escribir por WhatsApp <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <a href="#inicio" class="logo">
+        <span class="name">Roberto Ferrer</span>
+        <span class="role">Psicólogo · Vila-real</span>
+      </a>
+      <div class="footer-meta">
+        <span>Escucha</span>
+        <span>Comprensión</span>
+        <span>Acompañamiento</span>
+      </div>
+    </div>
+    <div class="footer-credits">
+      <span>© <span id="year"></span> Roberto Ferrer · Todos los derechos reservados</span>
+      <span>Vila-real · Castellón</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Year in footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Sticky header — blur on scroll
+  const header = document.getElementById('header');
+  const onScroll = () => {
+    if (window.scrollY > 24) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu
+  const toggle = document.getElementById('menuToggle');
+  const menu = document.getElementById('mobileMenu');
+  const menuLinks = menu.querySelectorAll('a');
+
+  const closeMenu = () => {
+    toggle.classList.remove('active');
+    menu.classList.remove('active');
+    document.body.style.overflow = '';
+    toggle.setAttribute('aria-label', 'Abrir menú');
+  };
+
+  toggle.addEventListener('click', () => {
+    const isActive = toggle.classList.toggle('active');
+    menu.classList.toggle('active');
+    document.body.style.overflow = isActive ? 'hidden' : '';
+    toggle.setAttribute('aria-label', isActive ? 'Cerrar menú' : 'Abrir menú');
+  });
+
+  menuLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+  // Reveal on scroll — respects prefers-reduced-motion
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveals = document.querySelectorAll('.reveal');
+
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    reveals.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    reveals.forEach(el => io.observe(el));
+  }
+</script>
+
+</body>
+</html>
